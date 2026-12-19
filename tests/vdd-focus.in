@@ -1,0 +1,15 @@
+#include <cwchar>
+#include <cassert>
+#define _wcsicmp wcscasecmp
+#define _wcsnicmp wcsncasecmp
+// INSERT LOGIC
+int main(){
+for(auto row:executables) assert(ProcessIdForApp(row.key)==row.id);
+for(auto row:aliases) assert(AppId(row.key,true)==row.id);
+assert(AppId(L"Appid: OpenAI.ChatGPT-Desktop_123!App")==5);
+assert(AppId(L"Appid: Valve.Steam.Client")==6);
+assert(AppId(L"Správce úloh, 1 okno",true)==7);
+assert(AppId(L"Epic Games Launcher",true)==8);
+assert(ProcessIdForApp(L"RobloxPlayerBeta.exe")==1);
+assert(AppId(L"SteamVR")==0);
+}

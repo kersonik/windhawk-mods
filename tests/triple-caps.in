@@ -1,0 +1,13 @@
+#include <cassert>
+using WORD=unsigned short; using ULONGLONG=unsigned long long;
+const WORD VK_CAPITAL=20, singleKey=124,doubleKey=125,hold=350,gap=300;
+// INSERT LOGIC
+int main(){
+seq.press(0);assert(!seq.release(40));assert(!seq.flush(339));assert(seq.flush(340)==124);
+seq.press(500);seq.release(530);seq.press(650);seq.release(700);assert(seq.flush(1000)==125);
+for(int j=0;j<2;j++) {
+for(int i=0;i<3;i++){int t=1500+j*2000+i*200;seq.press(t);seq.press(t+15);assert(seq.release(t+30)==(i==2?20:0));}
+assert(!seq.flush(2500+j*2000));}
+seq.press(6000);seq.click();assert(!seq.release(6100));assert(!seq.flush(6500));
+seq.press(7000);seq.press(7400);assert(!seq.release(7450));assert(!seq.flush(9000));
+}
