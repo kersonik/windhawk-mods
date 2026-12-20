@@ -17,6 +17,10 @@ with tempfile.TemporaryDirectory() as tmp:
         assert code.startswith("// ==WindhawkMod==") and "// ==/WindhawkMod==" in code
         logic = code[code.index(start):code.index(end)]
         template = (root / "tests" / (name + ".in")).read_text(encoding="utf-8")
+        if name == "vdd-focus":
+            start_click = code.index("struct ClickTarget")
+            end_click = code.index("static TripleClickSequence tripleClick;")
+            template = template.replace("// INSERT TRIPLE CLICK LOGIC", code[start_click:end_click])
         test = Path(tmp) / (name + ".cpp")
         test.write_text(template.replace("// INSERT LOGIC", logic), encoding="utf-8")
         exe = Path(tmp) / name

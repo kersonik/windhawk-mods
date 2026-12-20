@@ -6,7 +6,7 @@ Two experimental [Windhawk](https://windhawk.net/) mods for Windows 11. Keep mov
 
 | Mod | Version | What it does |
 | --- | --- | --- |
-| [VDD Focus](docs/vdd-focus.md) | [0.9.2](mods/vdd-focus.wh.cpp) | Routes left clicks to selected secondary windows while trying to keep keyboard focus on the primary display. |
+| [VDD Focus](docs/vdd-focus.md) | [0.9.3](mods/vdd-focus.wh.cpp) | Routes left clicks to selected secondary windows while trying to keep keyboard focus on the primary display. |
 | [Triple Caps](docs/triple-caps.md) | [1.2.0](mods/triple-caps.wh.cpp) | Maps one, two and three Caps Lock taps to F13, F14 and Caps Lock. |
 
 ## Installation
@@ -21,6 +21,7 @@ Two experimental [Windhawk](https://windhawk.net/) mods for Windows 11. Keep mov
 | Input | Result with both mods enabled |
 | --- | --- |
 | Left click on a supported secondary window | Interact while keeping keyboard focus where possible |
+| Triple left click on the same protected window or recognized taskbar button | Allow normal activation on the third click |
 | Hold Caps Lock and left click | Allow normal activation immediately |
 | Tap Caps Lock once | After 300 ms, F13 allows the next left click to activate a window within five seconds |
 | Tap twice | Send one F14 press for an app or game binding |
@@ -29,12 +30,12 @@ Two experimental [Windhawk](https://windhawk.net/) mods for Windows 11. Keep mov
 
 ## Try it
 
-Focus Notepad on the primary display. Click Play in Spotify on the second display, then type a few letters. If they appear in Notepad, routing worked. Hold Caps Lock and click Discord to move the keyboard there.
+Focus Notepad on the primary display. Click Play in Spotify on the second display, then type a few letters. If they appear in Notepad, routing worked. Triple-click the same spot in Discord, or hold Caps Lock and click, to move the keyboard there.
 
 **Limitations.** Some apps ignore posted clicks, take focus themselves or reject simulated keys. Taskbar recognition is experimental. Keep a way to disable the mods and test with unsaved work closed. See the [focus guide](docs/vdd-focus.md) and [tap settings](docs/triple-caps.md) for details.
 
 ## Development
 
-Run `python tests/check.py` with Python 3, g++ and the ziglang 0.14.1 Python package. CI tests tap timing and app matching, then compiles Windows x64 objects using Windows headers and minimal Windhawk declarations. Confirm linking and input behavior in Windhawk on Windows.
+Run `python tests/check.py` with Python 3, g++ and the ziglang 0.14.1 Python package. CI tests tap timing, triple-click recognition and app matching, then compiles Windows x64 objects using Windows headers and minimal Windhawk declarations. Confirm linking and input behavior in Windhawk on Windows.
 
 [Changelog](CHANGELOG.md) · [MIT license](LICENSE)

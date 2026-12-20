@@ -1,5 +1,11 @@
 # Changelog
 
+## VDD Focus 0.9.3
+
+- Added optional triple-click activation for protected windows and recognized taskbar buttons.
+- The first two clicks are routed normally; the third uses the existing one-click bypass.
+- Added tests for click timing, target matching, movement and cancellation.
+
 ## VDD Focus 0.9.2
 
 - Added a five-second one-click focus exception on F13.

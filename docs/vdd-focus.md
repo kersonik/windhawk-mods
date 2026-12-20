@@ -6,6 +6,7 @@ Keep the game on the primary display with its cursor unlocked. Place the other a
 
 ## Choosing where to type
 
+- Left-click the same spot in a protected window or on its recognized taskbar button three times. The first two clicks are routed as usual, and the third permits normal activation. Timing and tolerance follow the Windows double-click settings. Moving away, changing targets, or using another mouse button interrupts the sequence. Disable **TripleClick** in Settings if you prefer the original behavior.
 - Hold Caps Lock while left-clicking to activate a window immediately. Without Triple Caps, Caps Lock also changes the normal uppercase state.
 - With Triple Caps, tap once, wait for the tap interval, then click within five seconds. The next physical left click consumes the exception, including clicks on the primary display.
 - Discord requires an explicit bypass for protected clicks. Other apps allow native edit fields and, by default, the I-beam cursor. Turn off **TextCursor** if selecting page text steals focus.

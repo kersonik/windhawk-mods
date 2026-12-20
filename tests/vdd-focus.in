@@ -2,8 +2,84 @@
 #include <cassert>
 #define _wcsicmp wcscasecmp
 #define _wcsnicmp wcsncasecmp
+using HWND=void*;
+using DWORD=unsigned long;
+using ULONGLONG=unsigned long long;
+struct POINT { long x, y; };
 // INSERT LOGIC
+// INSERT TRIPLE CLICK LOGIC
+
+static void TestTripleClick() {
+    TripleClickSequence seq;
+    int a, b, bar;
+    ClickTarget first{&a,&a,1}, other{&b,&b,2};
+    ClickTarget viaBar{&a,&bar,1}, reused{&a,&a,3}, invalid{};
+    POINT pt{100,100}, nearby{101,101}, far{120,120};
+    constexpr DWORD gap=500;
+    constexpr int rx=2, ry=2;
+    auto down=[&](ClickTarget t, POINT where, ULONGLONG time) {
+        seq.RoutedDown(t,where,time,gap,rx,ry);
+    };
+    auto up=[&](POINT where, ULONGLONG time) {
+        seq.Released(where,time,gap,rx,ry);
+    };
+    auto third=[&](ClickTarget t, POINT where, ULONGLONG time) {
+        return seq.Third(t,where,time,gap,rx,ry);
+    };
+    auto pair=[&] {
+        seq.Clear();
+        down(first,pt,100); up(pt,125);
+        down(first,nearby,250); up(nearby,275);
+    };
+    down(first,pt,100);
+    assert(!third(first,pt,200));  // unfinished click
+    up(pt,125);
+    assert(!third(first,pt,200));  // double-click alone
+    down(first,nearby,250);
+    assert(!third(first,pt,300));  // second click unfinished
+    up(nearby,275);
+    assert(third(first,pt,400));
+    assert(!third(other,pt,400));
+    assert(!third(viaBar,pt,400));
+    assert(!third(reused,pt,400));
+    assert(!third(invalid,pt,400));
+    assert(!third(first,pt,751));  // too slow
+    assert(!third(first,far,400)); // moved to a different position
+    seq.Clear();
+    assert(!third(first,pt,450));  // third click is consumed exactly once
+    pair();
+    down(other,pt,350); up(pt,375);
+    assert(!third(other,pt,425));
+    assert(!third(first,pt,425));
+    pair();
+    down(first,far,350); up(far,375);
+    assert(!third(first,far,425));
+    pair();
+    down(first,pt,800); up(pt,850);
+    assert(!third(first,pt,900));
+    seq.Clear();
+    down(first,pt,100); seq.Move(far,rx,ry); up(pt,200);
+    down(first,pt,250); up(pt,275);
+    assert(!third(first,pt,400));  // drag canceled the first click
+    pair();
+    seq.Move(far,rx,ry);
+    assert(!third(first,pt,400));  // cursor left the click area
+    seq.Clear();
+    down(first,pt,100); up(pt,601);
+    down(first,pt,700); up(pt,725);
+    assert(!third(first,pt,800));  // long hold does not count
+    seq.Clear();
+    down(viaBar,pt,100); up(pt,125);
+    down(viaBar,pt,250); up(pt,275);
+    assert(third(viaBar,pt,400)); // same recognized taskbar button
+    seq.Clear();
+    down(invalid,pt,100); up(pt,125);
+    down(invalid,pt,250); up(pt,275);
+    assert(!third(invalid,pt,400));
+}
+
 int main(){
+TestTripleClick();
 for(auto row:executables) assert(ProcessIdForApp(row.key)==row.id);
 for(auto row:aliases) assert(AppId(row.key,true)==row.id);
 assert(AppId(L"Appid: OpenAI.ChatGPT-Desktop_123!App")==5);
