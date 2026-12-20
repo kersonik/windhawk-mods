@@ -4,6 +4,7 @@
 // @description     Tap once for F13, twice for F14, three times to toggle Caps Lock. Hold for VDD Focus.
 // @version         1.2.0
 // @author          kersonik
+// @github          https://github.com/kersonik
 // @include         explorer.exe
 // @compilerOptions -luser32
 // ==/WindhawkMod==

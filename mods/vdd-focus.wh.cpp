@@ -4,6 +4,7 @@
 // @description     Keep primary monitor focus when clicking selected secondary windows. Caps Lock+click bypasses. F8 toggles.
 // @version         0.9.2
 // @author          kersonik
+// @github          https://github.com/kersonik
 // @include         explorer.exe
 // @include         Discord.exe
 // @include         Spotify.exe
