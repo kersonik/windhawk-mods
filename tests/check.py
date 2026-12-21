@@ -18,6 +18,9 @@ with tempfile.TemporaryDirectory() as tmp:
         logic = code[code.index(start):code.index(end)]
         template = (root / "tests" / (name + ".in")).read_text(encoding="utf-8")
         if name == "vdd-focus":
+            cache_start = code.index("struct Button {")
+            cache_end = code.index("static SRWLOCK cacheLock", cache_start)
+            template = template.replace("// INSERT CACHE LOGIC", code[cache_start:cache_end])
             start_click = code.index("struct ClickTarget")
             end_click = code.index("static TripleClickSequence tripleClick;")
             template = template.replace("// INSERT TRIPLE CLICK LOGIC", code[start_click:end_click])

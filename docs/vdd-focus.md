@@ -16,14 +16,16 @@ Keep the game on the primary display with its cursor unlocked. Place the other a
 
 The [source](../mods/vdd-focus.wh.cpp) lists 41 app groups including Discord, Spotify, Brave, ChatGPT, Steam, Task Manager, Epic Games Launcher, VS Code and OBS. These entries are candidates for routing. Compatibility varies by window type and privilege level. Adding a custom process in Windhawk does not add a taskbar alias.
 
-Explorer intercepts physical left clicks and sends button messages to participating windows. Selected apps use window subclasses and temporary activation guards. Explorer also reads taskbar button information via UI Automation. Hover briefly over a recognized button before clicking. The mod picks the first eligible secondary window in Z order and may briefly set it topmost to bring it forward. Unknown buttons, tray icons and Alt+Tab retain normal behavior.
+Explorer intercepts physical left clicks and sends button messages to participating windows. Selected apps use window subclasses and temporary activation guards. Explorer also reads taskbar button information via UI Automation. It caches multiple recognized buttons asynchronously and checks the hovered element as a fallback. A cold or expired cache may still need a brief hover. The mod picks the first eligible secondary window in Z order and may briefly set it topmost to bring it forward. Unknown buttons, tray icons and Alt+Tab retain normal behavior.
 
 ## Troubleshooting
+
+Detailed click and window logs are disabled by default; enable **VerboseLogs** for debugging.
 
 | Symptom | Check |
 | --- | --- |
 | Clicks do nothing | Try Caps Lock + click. Some controls require physical input. |
-| Taskbar changes focus | Look for `BAR unrecognized` in Windhawk logs. Try the visible window directly. |
+| Taskbar changes focus | Enable **VerboseLogs** and Windhawk logging; look for `BAR pass` and `BAR scan`. Try the visible window directly. |
 | Wrong window opens | Close extra windows of the same app or use the bypass. |
 | Dragging or double-clicking fails | Pause with F8 for the operation. |
 | Application becomes unstable | Disable the mod, restart the affected app and remove its executable from the inclusion list before retrying. |

@@ -6,6 +6,8 @@ using HWND=void*;
 using DWORD=unsigned long;
 using ULONGLONG=unsigned long long;
 struct POINT { long x, y; };
+struct RECT { long left, top, right, bottom; };
+// INSERT CACHE LOGIC
 // INSERT LOGIC
 // INSERT TRIPLE CLICK LOGIC
 
@@ -78,7 +80,35 @@ static void TestTripleClick() {
     assert(!third(invalid,pt,400));
 }
 
+static void TestCache() {
+    int a, b;
+    ButtonCache cache{};
+    RECT bounds{0,0,500,40};
+    cache.bar=&a;
+    cache.bounds=bounds;
+    cache.time=100;
+    cache.count=3;
+    cache.buttons[0]={{10,0,50,40},2};
+    cache.buttons[1]={{50,0,90,40},3};
+    cache.buttons[2]={{90,0,130,40},0};
+    assert(cache.Lookup(&a,bounds,{20,20},200)==2);
+    assert(cache.Lookup(&a,bounds,{50,20},200)==3);
+    assert(cache.Lookup(&a,bounds,{99,20},200)==0);
+    assert(cache.Lookup(&a,bounds,{150,20},200)==0);
+    assert(cache.Lookup(&a,bounds,{20,20},701)==0);
+    assert(cache.Lookup(&a,bounds,{20,20},99)==0);
+    assert(cache.Lookup(&b,bounds,{20,20},200)==0);
+    assert(cache.Lookup(&a,{0,0,501,40},{20,20},200)==0);
+    cache.buttons[2]={{10,0,51,40},3};
+    assert(cache.Lookup(&a,bounds,{20,20},200)==0);
+    cache.buttons[2].app=2;
+    assert(cache.Lookup(&a,bounds,{20,20},200)==2);
+    cache.buttons[2].app=0;
+    assert(cache.Lookup(&a,bounds,{20,20},200)==0);
+}
+
 int main(){
+TestCache();
 TestTripleClick();
 for(auto row:executables) assert(ProcessIdForApp(row.key)==row.id);
 for(auto row:aliases) assert(AppId(row.key,true)==row.id);
@@ -88,4 +118,7 @@ assert(AppId(L"Správce úloh, 1 okno",true)==7);
 assert(AppId(L"Epic Games Launcher",true)==8);
 assert(ProcessIdForApp(L"RobloxPlayerBeta.exe")==1);
 assert(AppId(L"SteamVR")==0);
+assert(AppId(L"Window title - Brave",true)==4);
+assert(AppId(L"Random Spotify text",true)==0);
+assert(AppId(L"Window title - SteamVR",true)==0);
 }

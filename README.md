@@ -6,7 +6,7 @@ Two experimental [Windhawk](https://windhawk.net/) mods for Windows 11. Keep mov
 
 | Mod | Version | What it does |
 | --- | --- | --- |
-| [VDD Focus](docs/vdd-focus.md) | [0.9.3](mods/vdd-focus.wh.cpp) | Routes left clicks to selected secondary windows while trying to keep keyboard focus on the primary display. |
+| [VDD Focus](docs/vdd-focus.md) | [0.9.4](mods/vdd-focus.wh.cpp) | Routes left clicks to selected secondary windows while trying to keep keyboard focus on the primary display. |
 | [Triple Caps](docs/triple-caps.md) | [1.2.0](mods/triple-caps.wh.cpp) | Maps one, two and three Caps Lock taps to F13, F14 and Caps Lock. |
 
 ## Installation
@@ -36,6 +36,6 @@ Focus Notepad on the primary display. Click Play in Spotify on the second displa
 
 ## Development
 
-Run `python tests/check.py` with Python 3, g++ and the ziglang 0.14.1 Python package. CI tests tap timing, triple-click recognition and app matching, then compiles Windows x64 objects using Windows headers and minimal Windhawk declarations. Confirm linking and input behavior in Windhawk on Windows.
+Run `python tests/check.py` with Python 3, g++ and the ziglang 0.14.1 Python package. CI tests tap timing, triple-click recognition, taskbar cache expiry and app matching, then compiles Windows x64 objects using Windows headers and minimal Windhawk declarations. Confirm linking and input behavior in Windhawk on Windows.
 
 [Changelog](CHANGELOG.md) · [MIT license](LICENSE)

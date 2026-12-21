@@ -1,5 +1,12 @@
 # Changelog
 
+## VDD Focus 0.9.4
+
+- Cache multiple recognized taskbar buttons and use a deeper hover fallback.
+- Wake taskbar scanning on mouse movement with a slower idle polling interval.
+- Make per-click logging optional via VerboseLogs and distinguish explicit bypasses.
+- Add taskbar cache and title matching tests.
+
 ## VDD Focus 0.9.3
 
 - Added optional triple-click activation for protected windows and recognized taskbar buttons.
